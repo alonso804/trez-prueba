@@ -1,16 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { Task } from 'src/task/schemas/task';
-import { TaskController } from 'src/task/task.controller';
+import { TaskController } from 'src/task/infrastructure/controller';
+import { CreateTaskDto } from './dto/create-task';
+import { UpdateTaskDto } from './dto/update-task';
+import { GetTasksDto } from './dto/get-tasks';
 
 @Injectable()
 export class ApiGatewayService {
   constructor(private readonly taskController: TaskController) {}
 
-  createTask(task: Task) {
+  createTask(task: CreateTaskDto) {
     return this.taskController.createTask(task);
   }
 
-  updateTask(id: string, task: Partial<Task>) {
+  updateTask(id: string, task: UpdateTaskDto) {
     return this.taskController.updateTask({ id, ...task });
   }
 
@@ -18,11 +20,8 @@ export class ApiGatewayService {
     return this.taskController.getTask({ id });
   }
 
-  getTasks(page: string, limit: string) {
-    return this.taskController.getTasks({
-      limit: limit as unknown as number,
-      page: page as unknown as number,
-    });
+  getTasks(filters: GetTasksDto) {
+    return this.taskController.getTasks(filters);
   }
 
   deleteTask(id: string) {

@@ -1,6 +1,5 @@
 import z from 'zod';
-import { Task } from '../schemas/task';
-import { PRIORITY, STATUS } from '../helpers/constants';
+import { PRIORITY, STATUS } from '../../helpers/constants';
 
 export const createTaskSchema = z.object({
   title: z.string(),
@@ -12,4 +11,6 @@ export const createTaskSchema = z.object({
 
 export type CreateTaskRequest = z.infer<typeof createTaskSchema>;
 
-export type CreateTaskResponse = Task;
+export type CreateTaskResponse = {
+  id: string;
+};

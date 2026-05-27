@@ -1,9 +1,16 @@
 import { Module } from '@nestjs/common';
-import { TaskController } from './task.controller';
-import { TaskService } from './task.service';
+import { TaskController } from './infrastructure/controller';
+import { TaskService } from './application/service';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Task, TaskSchema } from './schemas/task';
-import { User, UserSchema } from './schemas/user';
+import {
+  Task,
+  TaskSchema,
+} from './infrastructure/implementations/mongo/schemas/task';
+import {
+  User,
+  UserSchema,
+} from './infrastructure/implementations/mongo/schemas/user';
+import { TaskMongoRepository } from './infrastructure/implementations/mongo/repository';
 
 @Module({
   imports: [
@@ -18,7 +25,14 @@ import { User, UserSchema } from './schemas/user';
       },
     ]),
   ],
-  providers: [TaskService],
+  providers: [
+    TaskService,
+    TaskController,
+    {
+      provide: 'TaskRepository',
+      useClass: TaskMongoRepository,
+    },
+  ],
   exports: [TaskController],
 })
 export class TaskModule {}

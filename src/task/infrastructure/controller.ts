@@ -1,10 +1,10 @@
-import { TaskService } from './task.service';
-import { createTaskSchema, type CreateTaskRequest } from './dto/create-task';
-import { updateTaskSchema, type UpdateTaskRequest } from './dto/update-task';
-import { getTaskSchema, type GetTaskRequest } from './dto/get-task';
-import { getTasksSchema, type GetTasksRequest } from './dto/get-tasks';
-import { deleteTaskSchema, type DeleteTaskRequest } from './dto/delete-task';
-import { validateSchema } from './helpers/utils/validator';
+import { TaskService } from '../application/service';
+import { createTaskSchema, type CreateTaskRequest } from '../dto/create-task';
+import { updateTaskSchema, type UpdateTaskRequest } from '../dto/update-task';
+import { getTaskSchema, type GetTaskRequest } from '../dto/get-task';
+import { getTasksSchema, type GetTasksRequest } from '../dto/get-tasks';
+import { deleteTaskSchema, type DeleteTaskRequest } from '../dto/delete-task';
+import { validateSchema } from '../helpers/utils/zod-validator';
 
 export class TaskController {
   constructor(private readonly taskService: TaskService) {}

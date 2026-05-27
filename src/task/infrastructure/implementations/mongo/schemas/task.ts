@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, SchemaTypes } from 'mongoose';
-import { PRIORITY, STATUS } from '../helpers/constants';
-import type { Priority, Status } from '../helpers/types';
+import { PRIORITY, STATUS } from 'src/helpers/constants';
+import type { Priority, Status } from 'src/helpers/types';
 import { User } from './user';
 
 @Schema({ timestamps: true })

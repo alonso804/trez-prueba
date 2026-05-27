@@ -1,5 +1,5 @@
 import z from 'zod';
-import { Task } from '../schemas/task';
+import { Task } from '../domain/task.model';
 
 export const getTaskSchema = z.object({
   id: z.string(),
@@ -7,4 +7,4 @@ export const getTaskSchema = z.object({
 
 export type GetTaskRequest = z.infer<typeof getTaskSchema>;
 
-export type GetTaskResponse = Task;
+export type GetTaskResponse = Task & { id: string };

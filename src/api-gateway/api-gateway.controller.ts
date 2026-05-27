@@ -9,19 +9,21 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiGatewayService } from './api-gateway.service';
-import { Task } from 'src/task/schemas/task';
+import { CreateTaskDto } from './dto/create-task';
+import { UpdateTaskDto } from './dto/update-task';
+import { GetTasksDto } from './dto/get-tasks';
 
-@Controller('api-gateway')
+@Controller('tasks')
 export class ApiGatewayController {
   constructor(private readonly apiGatewayService: ApiGatewayService) {}
 
   @Post()
-  createTask(@Body() body: Task) {
+  createTask(@Body() body: CreateTaskDto) {
     return this.apiGatewayService.createTask(body);
   }
 
   @Patch(':id')
-  updateTask(@Param('id') id: string, @Body() body: Partial<Task>) {
+  updateTask(@Param('id') id: string, @Body() body: UpdateTaskDto) {
     return this.apiGatewayService.updateTask(id, body);
   }
 
@@ -31,8 +33,8 @@ export class ApiGatewayController {
   }
 
   @Get()
-  getTasks(@Query('page') page: string, @Query('limit') limit: string) {
-    return this.apiGatewayService.getTasks(page, limit);
+  getTasks(@Query() pagination: GetTasksDto) {
+    return this.apiGatewayService.getTasks(pagination);
   }
 
   @Delete(':id')

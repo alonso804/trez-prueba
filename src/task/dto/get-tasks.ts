@@ -1,15 +1,12 @@
 import z from 'zod';
-import { Task } from '../schemas/task';
+import { PRIORITY, STATUS } from 'src/helpers/constants';
+import { Task } from '../domain/task.model';
 
 export const getTasksSchema = z.object({
-  limit: z.union([
-    z.number().int(),
-    z.string().transform((val) => parseInt(val, 10)),
-  ]),
-  page: z.union([
-    z.number().int(),
-    z.string().transform((val) => parseInt(val, 10)),
-  ]),
+  status: z.enum(STATUS).optional(),
+  priority: z.enum(PRIORITY).optional(),
+  limit: z.number().int().min(10).default(10),
+  page: z.number().int().min(1).default(1),
 });
 
 export type GetTasksRequest = z.infer<typeof getTasksSchema>;
