@@ -5,7 +5,9 @@ import { getTaskSchema, type GetTaskRequest } from '../dto/get-task';
 import { getTasksSchema, type GetTasksRequest } from '../dto/get-tasks';
 import { deleteTaskSchema, type DeleteTaskRequest } from '../dto/delete-task';
 import { validateSchema } from '../helpers/utils/zod-validator';
+import { Injectable } from '@nestjs/common';
 
+@Injectable()
 export class TaskController {
   constructor(private readonly taskService: TaskService) {}
 

@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ApiGatewayController } from './api-gateway.controller';
 import { ApiGatewayService } from './api-gateway.service';
-import { TaskController } from 'src/task/infrastructure/controller';
+import { TaskModule } from 'src/task/task.module';
 
 @Module({
   controllers: [ApiGatewayController],
-  providers: [ApiGatewayService, TaskController],
-  imports: [TaskController],
+  providers: [ApiGatewayService],
+  imports: [TaskModule],
 })
 export class ApiGatewayModule {}
